@@ -159,6 +159,18 @@ class BacktestMetrics(BaseModel):
     ic_ir: float
 
 
+class EvaluationReport(BaseModel):
+    """Manifest returned by quantis.evaluation.report.generate_full_report."""
+    generated_at: Optional[str] = None
+    job_id: Optional[str] = None
+    metrics: dict[str, Any] = Field(default_factory=dict)
+    charts: dict[str, str] = Field(default_factory=dict)
+    errors: list[Any] = Field(default_factory=list)
+    n_charts_generated: Optional[int] = None
+    n_errors: Optional[int] = None
+    status: Optional[str] = None
+
+
 class PortfolioResult(BaseModel):
     job_id: str
     regime: RegimeState
@@ -170,6 +182,9 @@ class PortfolioResult(BaseModel):
     commands: list[TradeCommand]
     risk: RiskMetrics
     backtest: BacktestMetrics
+    warnings: list[str] = Field(default_factory=list, description="Non-fatal degradations during this run")
+    report: Optional[EvaluationReport] = Field(default=None, description="Metrics + chart manifest, if generated")
+    runtime_seconds: Optional[float] = None
     created_at: datetime = Field(default_factory=datetime.utcnow)
 
 
