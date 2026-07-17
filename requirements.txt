@@ -1,0 +1,21 @@
+fastapi==0.111.1
+uvicorn[standard]==0.30.1
+pydantic==2.7.4
+httpx==0.27.0
+python-multipart==0.0.9
+yfinance==0.2.43
+pandas==2.2.2
+numpy==1.26.4
+pandas-ta==0.3.14b0
+lightgbm==4.4.0
+scikit-learn==1.5.1
+scipy==1.13.1
+cvxpy==1.5.3
+hmmlearn==0.3.2
+joblib==1.4.2
+shap==0.46.0
+
+# Optional but recommended — enables the torch implementations of T-KAN
+# (Sec 2.6) and the Graph-Attention expert (Sec 2.1). Both experts fall back
+# automatically to sklearn-only equivalents if torch is not installed.
+torch>=2.0.0
